@@ -12,6 +12,7 @@ interface ResponseQuery {
   quote: string;
   author: string;
   border: boolean;
+  category: string;
   // Custom color parameters
   quoteColor?: string;
   authorColor?: string;
@@ -20,16 +21,17 @@ interface ResponseQuery {
 }
 
 const handler = async (req: VercelRequest, res: VercelResponse) => {
-  const { 
-    type, 
-    theme, 
-    quote, 
-    author, 
+  const {
+    type,
+    theme,
+    quote,
+    author,
     border,
     quoteColor,
     authorColor,
     backgroundColor,
-    symbolColor
+    symbolColor,
+    category
   } = req.query as unknown as ResponseQuery;
 
   let data;
@@ -45,7 +47,7 @@ const handler = async (req: VercelRequest, res: VercelResponse) => {
       author: 'Me'
     };
   } else {
-    data = await fetchQuotes();
+    data = await fetchQuotes(category);
   }
 
   // Custom colors object
