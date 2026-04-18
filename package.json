@@ -14,6 +14,6 @@
     "@vercel/node": "^2.5.22",
     "prettier": "^2.7.1",
     "typescript": "^4.8.4",
-    "vercel": "^28.4.8"
+    "vercel": "^51.6.1"
   }
 }
