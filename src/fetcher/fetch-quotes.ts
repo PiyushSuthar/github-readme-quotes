@@ -36,7 +36,7 @@ const randomQuote = (data: ParseDataParams[]): ParseDataParams => {
 
 export async function fetchQuotes(): Promise<ParseDataReturn> {
   const response = await axios.get(
-    'https://github.com/mudroljub/programming-quotes-api/raw/master/data/quotes.json'
+    'https://github.com/hemk651/programming-quotes-api-hem/blob/master/data/quotes.json'
   );
 
   const data: ParseDataParams[] = response.data;
